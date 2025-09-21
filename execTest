@@ -1,0 +1,33 @@
+// exec and test method
+// both method used to search string 
+
+// exec example returns an array of results
+
+const str = 'hello world'
+const regex = /hello/
+const execResult = regex.exec(str)
+console.log(execResult) // [ 'hello', index: 0, input: 'hello world', groups: undefined ]
+if (execResult) {
+    console.log(execResult[0]) // hello
+    console.log(execResult.index) // 0
+    console.log(execResult.input) // hello world
+    console.log(execResult[1]) // undefined
+} else {
+    console.log('No match found');
+}
+
+// test example returns a boolean value
+
+const str2 = 'hello world'
+const regex2 = /hello/
+const testResult = regex2.test(str2)
+console.log(testResult) // true
+// The following lines are not valid for boolean result, so they are commented out
+// console.log(testResult[0]) // undefined
+// console.log(testResult.index) // undefined
+// console.log(testResult.input) // undefined
+// console.log(testResult[1]) // undefined
+
+
+
+

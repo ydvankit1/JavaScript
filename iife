@@ -1,0 +1,7 @@
+// immediately invoked function expression
+// This is a function that is executed immediately after it is defined
+
+
+(function () {
+    console.log("I am an IIFE function");
+})(); // I am an IIFE function

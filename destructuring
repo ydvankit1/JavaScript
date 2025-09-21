@@ -1,0 +1,18 @@
+// destructuring
+// it is used to extract values from arrays or properties from objects into distinct variables.
+
+// array destructuring
+
+const arr = [1, 2, 3, 4, 5];
+let [a, b, c, d, e] = arr;
+console.log(c)
+
+
+// object destructuring
+
+const person = {
+    firstName: 'ANK',
+    lastName: 'YAD',
+}
+let { firstName, lastName } = person;
+console.log(firstName)

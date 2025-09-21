@@ -1,0 +1,56 @@
+let x = 10; // global variable
+let y = 20; // global variable
+
+
+function localScope() {
+    let x = 30; // local variable
+    let y = 40; // local variable
+    console.log("let Inside functionScope function: x =", x, ", y =", y); // 30, 40
+}
+
+localScope(); // call the function
+console.log("let Outside functionScope function: x =", x, ", y =", y); // 10, 20
+
+
+
+// global scope
+
+
+let a = 50; // global variable
+let b = 60; // global variable
+
+// function to demonstrate global scope
+function globalScope() {
+    console.log("let Inside globalScope function: a =", a, ", b =", b); // 50, 60
+}
+
+globalScope(); // call the function
+console.log("let Outside globalScope function: a =", a, ", b =", b); // 50, 60
+
+
+
+// block scope
+
+
+{
+    let x = 70; // block variable
+    let y = 80; // block variable
+    console.log("Inside block scope: x =", x, ", y =", y); // 70, 80
+}
+
+console.log("Outside block scope: x =", x, ", y =", y); // 10, 20
+
+
+// difference between local and block scope
+
+function difference() {
+    let x = 90; // function variable
+    {
+        let y = 100; // block variable
+        console.log("Inside difference function: x =", x, ", y =", y); // 90, 100
+    }
+    console.log("Outside block inside difference function: x =", x); // 90
+}
+difference(); // call the function
+console.log("Outside difference function: x =", x); // 10, 20
+

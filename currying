@@ -1,0 +1,21 @@
+// currying 
+
+// Currying is a functional programming technique where a function with multiple arguments is
+//  transformed into a sequence of functions, each taking a single argument. 
+// This allows for partial application of functions and can lead to more reusable and composable code.
+
+// exmaple function(a,b)
+
+function add(a) {
+    return function (b) {
+        return a + b;
+    }
+}
+const res = add(2)(3);
+
+// or
+
+let addTwo = add(2);
+console.log(addTwo(3));
+
+console.log(res); // Output: 5

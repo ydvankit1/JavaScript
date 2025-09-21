@@ -1,0 +1,9 @@
+// spread operator is the three dots (...) syntax in JavaScript that allows 
+// an iterable (like an array) to be expanded in 
+// places where zero or more arguments or elements are expected.
+//  It can be used for function calls, array literals, and object literals.
+
+const arr1 = [1, 2, 3];
+const arr2 = [4, 5, 6];
+const arr3 = [...arr1, ...arr2];
+console.log(arr3); // [1, 2, 3, 4, 5, 6]

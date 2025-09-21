@@ -1,0 +1,51 @@
+// without .call (normal function call) and with .call (function call with context)
+
+// why to use .call?
+
+// .call is used to call a function with a specific context (this value).
+// It allows you to invoke a function with a specific this value and arguments.
+// This is useful when you want to borrow methods from one object and use them in another object.
+
+
+function greet(greeting) { // argument is optional
+    console.log(`${greeting}, ${this.name}`);
+}
+const person = {
+    name: 'John'
+};
+greet(person);   // Output: [object Object], undefined
+greet.call(person, "Hello"); // Output: Hello, John
+
+
+// apply method
+
+// The apply method is similar to call, but it takes an ARRAY OF ARGUMENTS instead of individual arguments.
+// It allows you to invoke a function with a specific this value and an array of arguments.
+// This is useful when you want to pass an array of arguments to a function that expects individual arguments.
+
+function greet1(greeting1, greeting2) {
+    console.log(`${greeting1}, ${greeting2}, ${this.name}`);
+}
+const person1 = {
+    name: 'John'
+};
+greet1.apply(person1, ['Hello', 'Hi']); // Output: Hello, Hi John
+
+
+// bind method
+
+// The bind method creates a new function that, when called, has its this keyword set to the provided value.
+// It allows you to create a new function with a specific this value and arguments.
+// This is useful when you want to pass a function as a callback and ensure it has the correct this value.
+
+
+function greet2(greeting) { // argument is optional
+    console.log(`${greeting}, ${this.name}`);
+}
+const person2 = {
+    name: 'John'
+};
+const greetJohn = greet2.bind(person2, 'Hello'); // nothing is printed here,
+// here greetJohn is a new function with this set to person2 and greeting set to 'Hello'
+greetJohn(); // this greetJohn function is called with this set to person2 and greeting set to 'Hello'\
+// Output: Hello, John

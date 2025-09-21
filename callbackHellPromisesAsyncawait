@@ -1,0 +1,119 @@
+// callback hell in JavaScript refers:
+
+// multiple nested callbacks make the code difficult to read and maintain.
+// This often occurs in asynchronous programming, where "functions are passed as arguments to other functions".
+// Callback hell can lead to "PYRAMID OF DOM" or "CALLBACK PYRAMID" structure, making the code hard to follow.
+
+// To avoid callback hell, developers can use techniques such as:
+
+// Promises: Use promises to handle asynchronous operations,
+// which provide a cleaner syntax and better error handling.
+
+// Async/Await: Use async/await syntax to write asynchronous code that looks synchronous,
+// making it easier to read and maintain.
+
+
+// async function
+
+function sum(a, b) {
+  return a + b;
+}
+const result = sum(5, 10);
+console.log("done");   // wait for the result to be printed before printing done
+
+
+// asynchronous function
+
+console.log("Start");
+setTimeout(() => {
+  console.log("middile");
+}, 2000);
+console.log("end"); // output will be in order ->  (start, end, middle)
+
+
+// Example of Callback Hell:
+
+
+function doSomething(callback) { // callback is a function that will be called after the first operation is done
+  setTimeout(() => {
+    console.log("First operation done");
+    callback();
+  }, 1000);
+}
+
+function doSomethingElse(callback) { //callback is a function that will be called after the second operation is done
+  setTimeout(() => {
+    console.log("Second operation done");
+    callback();
+  }, 1000);
+}
+
+doSomething(function () { // passing a callback function
+  doSomethingElse(function () {
+    console.log("Both operations completed"); // output is : first... second... both...
+  });
+});
+
+
+// Example of using Promises:
+
+
+function doSomething() {
+  return new Promise((resolve) => {
+    setTimeout(() => {
+      console.log("First operation done");
+      resolve(); // resolve is used to indicate that the operation is complete
+    }, 1000);
+  });
+}
+
+function doSomethingElse() {
+  return new Promise((resolve) => {
+    setTimeout(() => {
+      console.log("Second operation done");
+      resolve();
+    }, 1000);
+  });
+}
+
+doSomething()
+  .then(() => doSomethingElse())
+  .then(() => {
+    console.log("Both operations completed"); // output is : first... second... both...
+  })
+  .catch((error) => {
+    console.error("Error:", error);
+  });
+
+
+// example of using async/await:
+
+
+async function doSomething() {
+  return new Promise((resolve) => {
+    setTimeout(() => {
+      console.log("First operation done");
+      resolve();
+    }, 1000);
+  });
+}
+
+async function doSomethingElse() {
+  return new Promise((resolve) => {
+    setTimeout(() => {
+      console.log("Second operation done");
+      resolve();
+    }, 1000);
+  });
+}
+
+async function main() {
+  try {
+    await doSomething(); // wait for the first operation to complete
+    await doSomethingElse();
+    console.log("Both operations completed"); // output is : first... second... both...
+  } catch (error) {
+    console.error("Error:", error);
+  }
+}
+main();

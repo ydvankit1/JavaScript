@@ -1,0 +1,19 @@
+// this keyword in JavaScript
+
+// The this keyword refers to the object it belongs to / property of the current object.
+//  It has different values depending on where it is used.
+
+
+var obj = {
+   name: "John",
+   getName: function () {
+      console.log(this.name); // this refers to the object obj
+   }
+}
+var getName = obj.getName; // this will not refer to the object obj anymore
+var obj2 = {
+   name: "Jane",
+   getName
+}
+obj2.getName(); //  Jane
+obj.getName(); // John
